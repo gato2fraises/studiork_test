@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Devis - StudioRK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b35 0%, #f4a261 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: #64748b;
+            margin-bottom: 2rem;
+        }
+
+        .actions-bar {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 2rem;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b35, #f4a261);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.875rem;
+        }
+
+        .devis-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .devis-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s;
+        }
+
+        .devis-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .devis-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .devis-number {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .devis-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .status-draft {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-sent {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-accepted {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .devis-client {
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        .devis-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-item {
+            text-align: center;
+        }
+
+        .detail-label {
+            font-size: 0.75rem;
+            color: #6b7280;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .devis-actions {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #6b7280;
+            border: 1px solid #d1d5db;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: #f9fafb;
+            border-color: #9ca3af;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.875rem;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        @media (max-width: 768px) {
+            .actions-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">StudioRK - Gestion Devis</div>
+            <nav class="nav-links">
+                <a href="dashboard.html"><i class="fas fa-arrow-left"></i> Dashboard</a>
+                <a href="files.html">Fichiers</a>
+                <a href="portfolio.html">Portfolio</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <h1 class="page-title">Gestion des Devis</h1>
+        <p class="page-subtitle">Créez et gérez vos devis clients</p>
+
+        <div class="actions-bar">
+            <button class="btn-primary" onclick="openModal()">
+                <i class="fas fa-plus"></i>
+                Nouveau Devis
+            </button>
+            <div class="search-box">
+                <input type="text" placeholder="Rechercher un devis..." id="searchInput">
+            </div>
+        </div>
+
+        <div class="devis-grid" id="devisGrid">
+            <!-- Les devis seront générés par JavaScript -->
+        </div>
+    </main>
+
+    <!-- Modal Nouveau Devis -->
+    <div id="devisModal" class="modal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 1.5rem;">Nouveau Devis</h2>
+            <form id="devisForm">
+                <div class="form-group">
+                    <label for="clientName">Nom du client</label>
+                    <input type="text" id="clientName" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientEmail">Email</label>
+                    <input type="email" id="clientEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceType">Type de service</label>
+                    <select id="serviceType" required>
+                        <option value="">Sélectionner...</option>
+                        <option value="mariage">Mariage</option>
+                        <option value="portrait">Portrait</option>
+                        <option value="evenement">Événement</option>
+                        <option value="corporate">Corporate</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="amount">Montant (€)</label>
+                    <input type="number" id="amount" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" placeholder="Détails du projet..."></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button type="button" class="btn-secondary" onclick="closeModal()">Annuler</button>
+                    <button type="submit" class="btn-primary">Créer le Devis</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Données de démonstration
+        let devis = [
+            {
+                id: 'DEV-2024-001',
+                client: 'Marie Dubois',
+                service: 'Mariage',
+                montant: 2500,
+                date: '2024-03-15',
+                status: 'sent'
+            },
+            {
+                id: 'DEV-2024-002',
+                client: 'Jean Martin',
+                service: 'Portrait',
+                montant: 450,
+                date: '2024-03-12',
+                status: 'accepted'
+            },
+            {
+                id: 'DEV-2024-003',
+                client: 'Sophie Lambert',
+                service: 'Événement',
+                montant: 1800,
+                date: '2024-03-10',
+                status: 'draft'
+            }
+        ];
+
+        function getStatusClass(status) {
+            const classes = {
+                'draft': 'status-draft',
+                'sent': 'status-sent',
+                'accepted': 'status-accepted',
+                'rejected': 'status-rejected'
+            };
+            return classes[status] || 'status-draft';
+        }
+
+        function getStatusText(status) {
+            const texts = {
+                'draft': 'Brouillon',
+                'sent': 'Envoyé',
+                'accepted': 'Accepté',
+                'rejected': 'Refusé'
+            };
+            return texts[status] || 'Brouillon';
+        }
+
+        function renderDevis() {
+            const grid = document.getElementById('devisGrid');
+            grid.innerHTML = devis.map(d => `
+                <div class="devis-card">
+                    <div class="devis-header">
+                        <div class="devis-number">${d.id}</div>
+                        <div class="devis-status ${getStatusClass(d.status)}">
+                            ${getStatusText(d.status)}
+                        </div>
+                    </div>
+                    <div class="devis-client">${d.client}</div>
+                    <div class="devis-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Service</div>
+                            <div class="detail-value">${d.service}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Montant</div>
+                            <div class="detail-value">${d.montant}€</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Date</div>
+                            <div class="detail-value">${new Date(d.date).toLocaleDateString('fr-FR')}</div>
+                        </div>
+                    </div>
+                    <div class="devis-actions">
+                        <button class="btn-secondary" onclick="editDevis('${d.id}')">
+                            <i class="fas fa-edit"></i> Modifier
+                        </button>
+                        <button class="btn-secondary" onclick="duplicateDevis('${d.id}')">
+                            <i class="fas fa-copy"></i> Dupliquer
+                        </button>
+                        <button class="btn-secondary" onclick="downloadDevis('${d.id}')">
+                            <i class="fas fa-download"></i> PDF
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openModal() {
+            document.getElementById('devisModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('devisModal').style.display = 'none';
+            document.getElementById('devisForm').reset();
+        }
+
+        function editDevis(id) {
+            alert(`Modification du devis ${id}`);
+        }
+
+        function duplicateDevis(id) {
+            alert(`Duplication du devis ${id}`);
+        }
+
+        function downloadDevis(id) {
+            alert(`Téléchargement PDF du devis ${id}`);
+        }
+
+        // Gestion du formulaire
+        document.getElementById('devisForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newDevis = {
+                id: `DEV-2024-${String(devis.length + 1).padStart(3, '0')}`,
+                client: document.getElementById('clientName').value,
+                service: document.getElementById('serviceType').options[document.getElementById('serviceType').selectedIndex].text,
+                montant: parseInt(document.getElementById('amount').value),
+                date: new Date().toISOString().split('T')[0],
+                status: 'draft'
+            };
+            
+            devis.unshift(newDevis);
+            renderDevis();
+            closeModal();
+        });
+
+        // Recherche
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const search = e.target.value.toLowerCase();
+            const filtered = devis.filter(d => 
+                d.client.toLowerCase().includes(search) ||
+                d.id.toLowerCase().includes(search) ||
+                d.service.toLowerCase().includes(search)
+            );
+            
+            const grid = document.getElementById('devisGrid');
+            grid.innerHTML = filtered.map(d => `
+                <div class="devis-card">
+                    <div class="devis-header">
+                        <div class="devis-number">${d.id}</div>
+                        <div class="devis-status ${getStatusClass(d.status)}">
+                            ${getStatusText(d.status)}
+                        </div>
+                    </div>
+                    <div class="devis-client">${d.client}</div>
+                    <div class="devis-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Service</div>
+                            <div class="detail-value">${d.service}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Montant</div>
+                            <div class="detail-value">${d.montant}€</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Date</div>
+                            <div class="detail-value">${new Date(d.date).toLocaleDateString('fr-FR')}</div>
+                        </div>
+                    </div>
+                    <div class="devis-actions">
+                        <button class="btn-secondary" onclick="editDevis('${d.id}')">
+                            <i class="fas fa-edit"></i> Modifier
+                        </button>
+                        <button class="btn-secondary" onclick="duplicateDevis('${d.id}')">
+                            <i class="fas fa-copy"></i> Dupliquer
+                        </button>
+                        <button class="btn-secondary" onclick="downloadDevis('${d.id}')">
+                            <i class="fas fa-download"></i> PDF
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        });
+
+        // Fermer modal en cliquant à l'extérieur
+        window.onclick = function(event) {
+            const modal = document.getElementById('devisModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Initialiser l'affichage
+        renderDevis();
+    </script>
+</body>
+</html>

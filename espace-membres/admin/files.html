@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestionnaire de Fichiers - StudioRK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b35 0%, #f4a261 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: #64748b;
+            margin-bottom: 2rem;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b35, #f4a261);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 300px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.875rem;
+        }
+
+        .upload-zone {
+            border: 2px dashed #d1d5db;
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+            background: white;
+            margin-bottom: 2rem;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .upload-zone:hover {
+            border-color: #ff6b35;
+            background: rgba(255, 107, 53, 0.05);
+        }
+
+        .upload-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, #ff6b35, #f4a261);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .file-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .file-item {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .file-item:hover {
+            border-color: #ff6b35;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.15);
+        }
+
+        .file-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .folder-icon {
+            background: linear-gradient(135deg, #f4a261, #ff6b35);
+        }
+
+        .image-icon {
+            background: linear-gradient(135deg, #2a9d8f, #264653);
+        }
+
+        .document-icon {
+            background: linear-gradient(135deg, #457b9d, #1d3557);
+        }
+
+        .file-name {
+            font-weight: 500;
+            color: #1e293b;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            word-break: break-word;
+        }
+
+        .file-info {
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.75rem;
+        }
+
+        .file-preview {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.875rem;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .file-item:hover .file-preview {
+            display: flex;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        .breadcrumb a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">StudioRK - Gestionnaire Fichiers</div>
+            <nav class="nav-links">
+                <a href="dashboard.html"><i class="fas fa-arrow-left"></i> Dashboard</a>
+                <a href="devis.html">Devis</a>
+                <a href="portfolio.html">Portfolio</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <h1 class="page-title">Gestionnaire de Fichiers</h1>
+        <p class="page-subtitle">Organisez et gérez vos photos et documents</p>
+
+        <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+            <div class="upload-icon">
+                <i class="fas fa-cloud-upload-alt"></i>
+            </div>
+            <h3>Glissez vos fichiers ici</h3>
+            <p>ou cliquez pour sélectionner</p>
+            <input type="file" multiple style="display: none;" id="fileInput">
+        </div>
+
+        <div class="toolbar">
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn-primary" onclick="document.getElementById('fileInput').click()">
+                    <i class="fas fa-upload"></i>
+                    Télécharger
+                </button>
+                <button class="btn-primary" onclick="createFolder()">
+                    <i class="fas fa-folder-plus"></i>
+                    Nouveau Dossier
+                </button>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" placeholder="Rechercher..." id="searchInput">
+            </div>
+        </div>
+
+        <div class="breadcrumb">
+            <a href="#">Accueil</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Photos</span>
+        </div>
+
+        <div class="file-grid" id="fileGrid">
+            <!-- Fichiers générés par JavaScript -->
+        </div>
+    </main>
+
+    <script>
+        // Données simulées
+        let files = [
+            { name: 'Mariages', type: 'folder', size: '', modified: '2024-03-10' },
+            { name: 'Portraits', type: 'folder', size: '', modified: '2024-03-08' },
+            { name: 'Événements', type: 'folder', size: '', modified: '2024-03-05' },
+            { name: 'Corporate', type: 'folder', size: '', modified: '2024-03-01' },
+            { name: 'wedding_2024_01.jpg', type: 'image', size: '2.5 MB', modified: '2024-03-15' },
+            { name: 'portrait_session.jpg', type: 'image', size: '1.8 MB', modified: '2024-03-12' },
+            { name: 'event_photos.zip', type: 'archive', size: '45 MB', modified: '2024-03-10' },
+            { name: 'contract_template.pdf', type: 'document', size: '150 KB', modified: '2024-03-08' }
+        ];
+
+        function getFileIcon(type) {
+            const icons = {
+                'folder': '<i class="fas fa-folder"></i>',
+                'image': '<i class="fas fa-image"></i>',
+                'document': '<i class="fas fa-file-pdf"></i>',
+                'archive': '<i class="fas fa-file-archive"></i>'
+            };
+            return icons[type] || '<i class="fas fa-file"></i>';
+        }
+
+        function getFileIconClass(type) {
+            const classes = {
+                'folder': 'folder-icon',
+                'image': 'image-icon',
+                'document': 'document-icon',
+                'archive': 'document-icon'
+            };
+            return classes[type] || 'document-icon';
+        }
+
+        function formatSize(size) {
+            return size || '-';
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('fileGrid');
+            grid.innerHTML = files.map(file => `
+                <div class="file-item" onclick="selectFile('${file.name}')">
+                    <div class="file-icon ${getFileIconClass(file.type)}">
+                        ${getFileIcon(file.type)}
+                    </div>
+                    <div class="file-name">${file.name}</div>
+                    <div class="file-info">
+                        ${formatSize(file.size)} • ${new Date(file.modified).toLocaleDateString('fr-FR')}
+                    </div>
+                    <div class="file-preview">
+                        ${file.type === 'folder' ? 'Double-clic pour ouvrir' : 'Clic pour sélectionner'}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectFile(fileName) {
+            const file = files.find(f => f.name === fileName);
+            if (file && file.type === 'folder') {
+                alert(`Navigation dans le dossier: ${fileName}`);
+            } else {
+                alert(`Fichier sélectionné: ${fileName}`);
+            }
+        }
+
+        function createFolder() {
+            const name = prompt('Nom du dossier:');
+            if (name) {
+                files.unshift({
+                    name: name,
+                    type: 'folder',
+                    size: '',
+                    modified: new Date().toISOString().split('T')[0]
+                });
+                renderGrid();
+            }
+        }
+
+        // Gestion de l'upload
+        document.getElementById('fileInput').addEventListener('change', (e) => {
+            Array.from(e.target.files).forEach(file => {
+                files.push({
+                    name: file.name,
+                    type: file.type.startsWith('image/') ? 'image' : 'document',
+                    size: (file.size / (1024 * 1024)).toFixed(1) + ' MB',
+                    modified: new Date().toISOString().split('T')[0]
+                });
+            });
+            renderGrid();
+        });
+
+        // Recherche
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const search = e.target.value.toLowerCase();
+            const filtered = files.filter(file => 
+                file.name.toLowerCase().includes(search)
+            );
+            
+            const grid = document.getElementById('fileGrid');
+            grid.innerHTML = filtered.map(file => `
+                <div class="file-item" onclick="selectFile('${file.name}')">
+                    <div class="file-icon ${getFileIconClass(file.type)}">
+                        ${getFileIcon(file.type)}
+                    </div>
+                    <div class="file-name">${file.name}</div>
+                    <div class="file-info">
+                        ${formatSize(file.size)} • ${new Date(file.modified).toLocaleDateString('fr-FR')}
+                    </div>
+                    <div class="file-preview">
+                        ${file.type === 'folder' ? 'Double-clic pour ouvrir' : 'Clic pour sélectionner'}
+                    </div>
+                </div>
+            `).join('');
+        });
+
+        // Initialiser l'affichage
+        renderGrid();
+    </script>
+</body>
+</html>

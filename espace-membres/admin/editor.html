@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Éditeur IA - StudioRK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/grapesjs/dist/grapes.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/grapesjs/dist/css/grapes.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b35 0%, #f4a261 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            position: relative;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .ai-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-save {
+            background: rgba(255, 255, 255, 0.9);
+            color: #ff6b35;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+
+        .btn-save:hover {
+            background: white;
+            transform: translateY(-1px);
+        }
+
+        .page-info {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            display: none;
+        }
+
+        .editor-container {
+            height: calc(100vh - 80px);
+            position: relative;
+        }
+
+        .ai-assistant {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 350px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border: 1px solid #e2e8f0;
+            z-index: 1001;
+            max-height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ai-header {
+            background: linear-gradient(135deg, #ff6b35, #f4a261);
+            color: white;
+            padding: 1rem;
+            border-radius: 16px 16px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ai-title {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .ai-toggle {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .ai-body {
+            padding: 1rem;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .ai-input-group {
+            margin-bottom: 1rem;
+        }
+
+        .ai-input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #374151;
+            font-size: 0.875rem;
+        }
+
+        .ai-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            resize: vertical;
+        }
+
+        .ai-suggestions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .suggestion-btn {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 0.5rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .suggestion-btn:hover {
+            background: #ff6b35;
+            color: white;
+            border-color: #ff6b35;
+        }
+
+        .btn-generate {
+            width: 100%;
+            background: linear-gradient(135deg, #ff6b35, #f4a261);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+
+        .ai-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            display: none;
+        }
+
+        .gjs-editor {
+            height: 100% !important;
+        }
+
+        .gjs-cv-canvas {
+            background: #ffffff !important;
+        }
+
+        /* Personnalisation GrapesJS */
+        .gjs-pn-panel {
+            background: #f8fafc !important;
+        }
+
+        .gjs-pn-btn {
+            color: #374151 !important;
+        }
+
+        .gjs-pn-btn:hover,
+        .gjs-pn-btn.gjs-pn-active {
+            background: #ff6b35 !important;
+            color: white !important;
+        }
+
+        .gjs-sm-sector-title {
+            background: #ff6b35 !important;
+            color: white !important;
+        }
+
+        .ai-collapsed {
+            height: 60px;
+            overflow: hidden;
+        }
+
+        .ai-collapsed .ai-body {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .ai-assistant {
+                width: 300px;
+                right: 10px;
+                bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-magic"></i>
+                StudioRK - Éditeur IA
+                <span class="ai-badge">Grapes Studio</span>
+            </div>
+            <div class="header-actions">
+                <select id="pageSelector" style="background: rgba(255, 255, 255, 0.9); color: #ff6b35; border: none; padding: 0.5rem 1rem; border-radius: 6px; margin-right: 1rem; font-weight: 500;">
+                    <option value="">Nouvelle page</option>
+                    <option value="../../index.html">Accueil</option>
+                    <option value="../../pages/photographie.html">Photographie</option>
+                    <option value="../../pages/videographie.html">Vidéographie</option>
+                    <option value="../../pages/mariage.html">Mariage</option>
+                    <option value="../../pages/portrait.html">Portrait</option>
+                    <option value="../../pages/evenement.html">Événement</option>
+                    <option value="../../pages/corporate.html">Corporate</option>
+                    <option value="../../pages/portfolio.html">Portfolio</option>
+                    <option value="../../pages/galerie.html">Galerie</option>
+                    <option value="../../pages/contact.html">Contact</option>
+                    <option value="../../pages/a-propos.html">À Propos</option>
+                </select>
+                <button class="btn-save" onclick="loadPage()" style="margin-right: 1rem;">
+                    <i class="fas fa-folder-open"></i>
+                    Charger
+                </button>
+                <nav class="nav-links">
+                    <a href="dashboard.html"><i class="fas fa-arrow-left"></i> Dashboard</a>
+                    <a href="devis.html">Devis</a>
+                    <a href="files.html">Fichiers</a>
+                    <a href="portfolio.html">Portfolio</a>
+                </nav>
+                <button class="btn-save" onclick="saveProject()">
+                    <i class="fas fa-save"></i>
+                    Sauvegarder
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="editor-container">
+        <div id="gjs"></div>
+    </div>
+
+    <!-- Assistant IA -->
+    <div class="ai-assistant" id="aiAssistant">
+        <div class="ai-header">
+            <div class="ai-title">
+                <i class="fas fa-robot"></i>
+                Assistant IA
+            </div>
+            <button class="ai-toggle" onclick="toggleAI()">
+                <i class="fas fa-minus" id="toggleIcon"></i>
+            </button>
+        </div>
+        <div class="ai-body">
+            <div class="ai-input-group">
+                <label for="aiPrompt">Décrivez ce que vous voulez créer :</label>
+                <textarea 
+                    id="aiPrompt" 
+                    class="ai-input" 
+                    rows="3" 
+                    placeholder="Ex: Créer une section hero avec un titre, sous-titre et bouton CTA pour un studio photo..."
+                ></textarea>
+            </div>
+            
+            <div class="ai-suggestions">
+                <button class="suggestion-btn" onclick="fillPrompt('Créer une page d\'accueil moderne pour studio photo')">
+                    Page Accueil
+                </button>
+                <button class="suggestion-btn" onclick="fillPrompt('Ajouter une galerie photo responsive')">
+                    Galerie Photo
+                </button>
+                <button class="suggestion-btn" onclick="fillPrompt('Créer un formulaire de contact élégant')">
+                    Formulaire Contact
+                </button>
+                <button class="suggestion-btn" onclick="fillPrompt('Ajouter une section témoignages clients')">
+                    Témoignages
+                </button>
+            </div>
+            
+            <button class="btn-generate" onclick="generateContent()">
+                <i class="fas fa-magic"></i>
+                Générer avec l'IA
+            </button>
+            
+            <div class="ai-result" id="aiResult">
+                <strong>✨ Contenu généré !</strong><br>
+                Le contenu a été ajouté à votre page. Vous pouvez le modifier en cliquant dessus.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration GrapesJS avec thème StudioRK
+        let currentPagePath = '';
+        let originalContent = '';
+        
+        const editor = grapesjs.init({
+            container: '#gjs',
+            height: '100%',
+            width: 'auto',
+            storageManager: false, // Désactiver le storage automatique pour gérer manuellement
+            deviceManager: {
+                devices: [
+                    {
+                        name: 'Desktop',
+                        width: '',
+                    },
+                    {
+                        name: 'Tablet',
+                        width: '768px',
+                        widthMedia: '992px',
+                    },
+                    {
+                        name: 'Mobile',
+                        width: '320px',
+                        widthMedia: '768px',
+                    },
+                ]
+            },
+            plugins: ['gjs-blocks-basic'],
+            pluginsOpts: {
+                'gjs-blocks-basic': {}
+            },
+            blockManager: {
+                appendTo: '.gjs-pn-views-container',
+            },
+            styleManager: {
+                appendTo: '.gjs-pn-views-container',
+                sectors: [
+                    {
+                        name: 'StudioRK Colors',
+                        open: false,
+                        buildProps: ['background-color', 'color'],
+                        properties: [
+                            {
+                                name: 'Background Color',
+                                property: 'background-color',
+                                type: 'color',
+                                defaults: '#ffffff',
+                            },
+                            {
+                                name: 'Text Color',
+                                property: 'color',
+                                type: 'color',
+                                defaults: '#333333',
+                            }
+                        ]
+                    },
+                    {
+                        name: 'General',
+                        open: false,
+                        buildProps: ['float', 'display', 'position', 'top', 'right', 'left', 'bottom'],
+                    },
+                    {
+                        name: 'Dimension',
+                        open: false,
+                        buildProps: ['width', 'flex-width', 'height', 'max-width', 'min-height', 'margin', 'padding'],
+                    },
+                    {
+                        name: 'Typography',
+                        open: false,
+                        buildProps: ['font-family', 'font-size', 'font-weight', 'letter-spacing', 'color', 'line-height', 'text-align', 'text-decoration', 'text-shadow'],
+                    },
+                    {
+                        name: 'Decorations',
+                        open: false,
+                        buildProps: ['opacity', 'border-radius', 'border', 'box-shadow', 'background'],
+                    },
+                    {
+                        name: 'Extra',
+                        open: false,
+                        buildProps: ['transition', 'perspective', 'transform'],
+                    }
+                ]
+            },
+            canvas: {
+                styles: [
+                    'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap',
+                    '../../styles/main.css' // Inclure les styles existants du site
+                ]
+            }
+        });
+
+        // Ajouter des blocs personnalisés StudioRK
+        editor.BlockManager.add('studiork-hero', {
+            label: 'Hero StudioRK',
+            content: `
+                <div style="background: linear-gradient(135deg, #ff6b35, #f4a261); color: white; padding: 4rem 2rem; text-align: center;">
+                    <h1 style="font-size: 3rem; font-weight: 700; margin-bottom: 1rem; font-family: Inter, sans-serif;">
+                        StudioRK
+                    </h1>
+                    <p style="font-size: 1.25rem; margin-bottom: 2rem; opacity: 0.9;">
+                        Capturer vos moments précieux avec excellence
+                    </p>
+                    <button style="background: white; color: #ff6b35; padding: 1rem 2rem; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 1rem;">
+                        Découvrir nos services
+                    </button>
+                </div>
+            `,
+            category: 'StudioRK'
+        });
+
+        editor.BlockManager.add('studiork-gallery', {
+            label: 'Galerie Photo',
+            content: `
+                <div style="padding: 4rem 2rem;">
+                    <h2 style="text-align: center; margin-bottom: 3rem; font-size: 2.5rem; color: #1e293b; font-family: Inter, sans-serif;">
+                        Notre Portfolio
+                    </h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                        <div style="border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&h=300&fit=crop" style="width: 100%; height: 200px; object-fit: cover;">
+                            <div style="padding: 1rem; background: white;">
+                                <h3 style="margin-bottom: 0.5rem; color: #1e293b;">Mariage Élégant</h3>
+                                <p style="color: #6b7280; font-size: 0.875rem;">Capturer l'amour éternel</p>
+                            </div>
+                        </div>
+                        <div style="border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                            <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=400&h=300&fit=crop" style="width: 100%; height: 200px; object-fit: cover;">
+                            <div style="padding: 1rem; background: white;">
+                                <h3 style="margin-bottom: 0.5rem; color: #1e293b;">Portrait Famille</h3>
+                                <p style="color: #6b7280; font-size: 0.875rem;">Moments en famille</p>
+                            </div>
+                        </div>
+                        <div style="border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=300&fit=crop" style="width: 100%; height: 200px; object-fit: cover;">
+                            <div style="padding: 1rem; background: white;">
+                                <h3 style="margin-bottom: 0.5rem; color: #1e293b;">Corporate</h3>
+                                <p style="color: #6b7280; font-size: 0.875rem;">Image professionnelle</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            category: 'StudioRK'
+        });
+
+        editor.BlockManager.add('studiork-contact', {
+            label: 'Contact StudioRK',
+            content: `
+                <div style="padding: 4rem 2rem; background: #f8fafc;">
+                    <div style="max-width: 600px; margin: 0 auto;">
+                        <h2 style="text-align: center; margin-bottom: 2rem; font-size: 2.5rem; color: #1e293b; font-family: Inter, sans-serif;">
+                            Contactez-nous
+                        </h2>
+                        <form style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                            <div style="margin-bottom: 1.5rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #374151;">Nom</label>
+                                <input type="text" style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px;">
+                            </div>
+                            <div style="margin-bottom: 1.5rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #374151;">Email</label>
+                                <input type="email" style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px;">
+                            </div>
+                            <div style="margin-bottom: 1.5rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #374151;">Message</label>
+                                <textarea rows="4" style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px; resize: vertical;"></textarea>
+                            </div>
+                            <button type="submit" style="width: 100%; background: linear-gradient(135deg, #ff6b35, #f4a261); color: white; border: none; padding: 1rem; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                                Envoyer le message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            `,
+            category: 'StudioRK'
+        });
+
+        // Fonctions de l'assistant IA
+        function toggleAI() {
+            const assistant = document.getElementById('aiAssistant');
+            const icon = document.getElementById('toggleIcon');
+            
+            if (assistant.classList.contains('ai-collapsed')) {
+                assistant.classList.remove('ai-collapsed');
+                icon.className = 'fas fa-minus';
+            } else {
+                assistant.classList.add('ai-collapsed');
+                icon.className = 'fas fa-plus';
+            }
+        }
+
+        function fillPrompt(text) {
+            document.getElementById('aiPrompt').value = text;
+        }
+
+        function generateContent() {
+            const prompt = document.getElementById('aiPrompt').value;
+            if (!prompt.trim()) {
+                alert('Veuillez décrire ce que vous voulez créer');
+                return;
+            }
+
+            const button = document.querySelector('.btn-generate');
+            const original = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Génération...';
+            
+            // Simuler la génération IA
+            setTimeout(() => {
+                // Logique de génération basée sur le prompt
+                let content = '';
+                
+                if (prompt.toLowerCase().includes('accueil') || prompt.toLowerCase().includes('hero')) {
+                    content = `
+                        <div style="background: linear-gradient(135deg, #ff6b35, #f4a261); color: white; padding: 4rem 2rem; text-align: center;">
+                            <h1 style="font-size: 3rem; font-weight: 700; margin-bottom: 1rem; font-family: Inter, sans-serif;">
+                                ${prompt.includes('studio') ? 'StudioRK' : 'Bienvenue'}
+                            </h1>
+                            <p style="font-size: 1.25rem; margin-bottom: 2rem; opacity: 0.9;">
+                                Découvrez l'excellence en photographie
+                            </p>
+                            <button style="background: white; color: #ff6b35; padding: 1rem 2rem; border: none; border-radius: 8px; font-weight: 600;">
+                                En savoir plus
+                            </button>
+                        </div>
+                    `;
+                } else if (prompt.toLowerCase().includes('galerie') || prompt.toLowerCase().includes('photo')) {
+                    content = `
+                        <div style="padding: 4rem 2rem;">
+                            <h2 style="text-align: center; margin-bottom: 3rem; font-size: 2.5rem; color: #1e293b;">
+                                Galerie Photos
+                            </h2>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=300&h=200&fit=crop" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;">
+                                <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=300&h=200&fit=crop" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;">
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&h=200&fit=crop" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;">
+                            </div>
+                        </div>
+                    `;
+                } else if (prompt.toLowerCase().includes('contact') || prompt.toLowerCase().includes('formulaire')) {
+                    content = `
+                        <div style="padding: 4rem 2rem; background: #f8fafc;">
+                            <div style="max-width: 500px; margin: 0 auto; background: white; padding: 2rem; border-radius: 16px;">
+                                <h2 style="text-align: center; margin-bottom: 2rem; color: #1e293b;">Contact</h2>
+                                <form>
+                                    <div style="margin-bottom: 1rem;">
+                                        <input type="text" placeholder="Votre nom" style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px;">
+                                    </div>
+                                    <div style="margin-bottom: 1rem;">
+                                        <input type="email" placeholder="Votre email" style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px;">
+                                    </div>
+                                    <div style="margin-bottom: 1.5rem;">
+                                        <textarea placeholder="Votre message" rows="4" style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px; resize: vertical;"></textarea>
+                                    </div>
+                                    <button type="submit" style="width: 100%; background: linear-gradient(135deg, #ff6b35, #f4a261); color: white; border: none; padding: 1rem; border-radius: 8px; font-weight: 600;">
+                                        Envoyer
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    content = `
+                        <div style="padding: 2rem; text-align: center; background: #f8fafc; border-radius: 12px;">
+                            <h2 style="color: #1e293b; margin-bottom: 1rem;">Contenu Généré</h2>
+                            <p style="color: #6b7280;">${prompt}</p>
+                        </div>
+                    `;
+                }
+
+                // Ajouter le contenu à l'éditeur
+                const wrapper = editor.DomComponents.getWrapper();
+                wrapper.append(content);
+
+                // Afficher le résultat
+                document.getElementById('aiResult').style.display = 'block';
+                button.innerHTML = original;
+                
+                // Cacher le résultat après 3 secondes
+                setTimeout(() => {
+                    document.getElementById('aiResult').style.display = 'none';
+                }, 3000);
+                
+            }, 2000);
+        }
+
+        // Fonction pour charger une page existante
+        async function loadPage() {
+            const selector = document.getElementById('pageSelector');
+            const pagePath = selector.value;
+            
+            if (!pagePath) {
+                // Nouvelle page
+                editor.setComponents(`
+                    <div style="font-family: Inter, sans-serif;">
+                        <div style="background: linear-gradient(135deg, #ff6b35, #f4a261); color: white; padding: 4rem 2rem; text-align: center;">
+                            <h1 style="font-size: 3rem; font-weight: 700; margin-bottom: 1rem;">
+                                Nouvelle Page StudioRK
+                            </h1>
+                            <p style="font-size: 1.25rem; margin-bottom: 2rem; opacity: 0.9;">
+                                Utilisez l'assistant IA pour créer votre contenu
+                            </p>
+                        </div>
+                    </div>
+                `);
+                editor.setStyle('');
+                currentPagePath = '';
+                return;
+            }
+            
+            try {
+                const response = await fetch(pagePath);
+                if (!response.ok) {
+                    throw new Error(`Erreur ${response.status}: Page non trouvée`);
+                }
+                
+                const html = await response.text();
+                
+                // Extraire le contenu du body
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                
+                // Récupérer le contenu du body
+                const bodyContent = doc.body.innerHTML;
+                
+                // Récupérer les styles inline et dans <style>
+                let styles = '';
+                const styleElements = doc.querySelectorAll('style');
+                styleElements.forEach(style => {
+                    styles += style.innerHTML + '\n';
+                });
+                
+                // Charger dans l'éditeur
+                editor.setComponents(bodyContent);
+                editor.setStyle(styles);
+                
+                currentPagePath = pagePath;
+                originalContent = html;
+                
+                // Afficher un message de succès
+                showNotification(`Page "${selector.options[selector.selectedIndex].text}" chargée avec succès`, 'success');
+                
+            } catch (error) {
+                showNotification(`Erreur lors du chargement: ${error.message}`, 'error');
+                console.error('Erreur:', error);
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                color: white;
+                z-index: 10000;
+                max-width: 300px;
+                font-size: 0.875rem;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                ${type === 'success' ? 'background: #10b981;' : type === 'error' ? 'background: #ef4444;' : 'background: #3b82f6;'}
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 4000);
+        }
+
+        async function saveProject() {
+            if (!currentPagePath) {
+                showNotification('Aucune page chargée. Utilisez "Charger" pour ouvrir une page existante.', 'error');
+                return;
+            }
+            
+            const button = document.querySelector('.btn-save');
+            const original = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sauvegarde...';
+            
+            try {
+                // Récupérer le contenu modifié
+                const bodyContent = editor.getHtml();
+                const styles = editor.getCss();
+                
+                // Reconstituer la page HTML complète
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(originalContent, 'text/html');
+                
+                // Remplacer le contenu du body
+                doc.body.innerHTML = bodyContent;
+                
+                // Ajouter/remplacer les styles
+                let styleElement = doc.querySelector('head style#grapes-custom-styles');
+                if (!styleElement) {
+                    styleElement = doc.createElement('style');
+                    styleElement.id = 'grapes-custom-styles';
+                    doc.head.appendChild(styleElement);
+                }
+                styleElement.textContent = styles;
+                
+                // Récupérer le HTML complet
+                const fullHtml = '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+                
+                // Sauvegarder sur le serveur
+                try {
+                    const response = await fetch('save-page.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            path: currentPagePath,
+                            content: fullHtml
+                        })
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (response.ok && result.success) {
+                        button.innerHTML = '<i class="fas fa-check"></i> Sauvegardé !';
+                        showNotification(`Page "${document.getElementById('pageSelector').options[document.getElementById('pageSelector').selectedIndex].text}" sauvegardée sur le serveur`, 'success');
+                    } else {
+                        throw new Error(result.error || 'Erreur serveur');
+                    }
+                } catch (serverError) {
+                    // Fallback : sauvegarder en local
+                    console.warn('Sauvegarde serveur échoué, utilisation du localStorage:', serverError);
+                    localStorage.setItem(`studiork_backup_${currentPagePath}`, fullHtml);
+                    
+                    button.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Sauvé localement';
+                    showNotification(`Page sauvegardée localement (serveur indisponible)`, 'info');
+                }
+                
+                setTimeout(() => {
+                    button.innerHTML = original;
+                }, 3000);
+                
+            } catch (error) {
+                button.innerHTML = original;
+                showNotification(`Erreur lors de la sauvegarde: ${error.message}`, 'error');
+                console.error('Erreur:', error);
+            }
+        }
+
+        // Fonction pour sauvegarder automatiquement
+        function autoSave() {
+            if (currentPagePath) {
+                saveProject();
+            }
+        }
+
+        // Auto-save toutes les 2 minutes
+        setInterval(autoSave, 120000);
+
+        // Initialiser avec du contenu par défaut si vide
+        editor.on('load', function() {
+            // Ne pas charger de contenu par défaut - attendre que l'utilisateur sélectionne une page
+            showNotification('Éditeur IA prêt ! Sélectionnez une page à modifier ou créez-en une nouvelle.', 'info');
+        });
+        
+        // Ajouter des raccourcis clavier
+        document.addEventListener('keydown', function(e) {
+            // Ctrl+S pour sauvegarder
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                saveProject();
+            }
+            
+            // Ctrl+O pour ouvrir
+            if (e.ctrlKey && e.key === 'o') {
+                e.preventDefault();
+                document.getElementById('pageSelector').focus();
+            }
+        });
+
+        // Fonctions existantes de l'assistant IA
+        function toggleAI() {
+            const assistant = document.getElementById('aiAssistant');
+            const icon = document.getElementById('toggleIcon');
+            
+            if (assistant.classList.contains('ai-collapsed')) {
+                assistant.classList.remove('ai-collapsed');
+                icon.className = 'fas fa-minus';
+            } else {
+                assistant.classList.add('ai-collapsed');
+                icon.className = 'fas fa-plus';
+            }
+        }
+
+        function fillPrompt(text) {
+            document.getElementById('aiPrompt').value = text;
+        }
+
+        function generateContent() {
+            const prompt = document.getElementById('aiPrompt').value;
+            if (!prompt.trim()) {
+                showNotification('Veuillez décrire ce que vous voulez créer', 'error');
+                return;
+            }
+
+            const button = document.querySelector('.btn-generate');
+            const original = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Génération...';
+            
+            // Simuler la génération IA
+            setTimeout(() => {
+                // Logique de génération basée sur le prompt
+                let content = '';
+                
+                if (prompt.toLowerCase().includes('accueil') || prompt.toLowerCase().includes('hero')) {
+                    content = `
+                        <div style="background: linear-gradient(135deg, #ff6b35, #f4a261); color: white; padding: 4rem 2rem; text-align: center;">
+                            <h1 style="font-size: 3rem; font-weight: 700; margin-bottom: 1rem; font-family: Inter, sans-serif;">
+                                ${prompt.includes('studio') ? 'StudioRK' : 'Bienvenue'}
+                            </h1>
+                            <p style="font-size: 1.25rem; margin-bottom: 2rem; opacity: 0.9;">
+                                Découvrez l'excellence en photographie
+                            </p>
+                            <button style="background: white; color: #ff6b35; padding: 1rem 2rem; border: none; border-radius: 8px; font-weight: 600;">
+                                En savoir plus
+                            </button>
+                        </div>
+                    `;
+                } else if (prompt.toLowerCase().includes('galerie') || prompt.toLowerCase().includes('photo')) {
+                    content = `
+                        <div style="padding: 4rem 2rem;">
+                            <h2 style="text-align: center; margin-bottom: 3rem; font-size: 2.5rem; color: #1e293b;">
+                                Galerie Photos
+                            </h2>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=300&h=200&fit=crop" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;">
+                                <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=300&h=200&fit=crop" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;">
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&h=200&fit=crop" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;">
+                            </div>
+                        </div>
+                    `;
+                } else if (prompt.toLowerCase().includes('contact') || prompt.toLowerCase().includes('formulaire')) {
+                    content = `
+                        <div style="padding: 4rem 2rem; background: #f8fafc;">
+                            <div style="max-width: 500px; margin: 0 auto; background: white; padding: 2rem; border-radius: 16px;">
+                                <h2 style="text-align: center; margin-bottom: 2rem; color: #1e293b;">Contact</h2>
+                                <form>
+                                    <div style="margin-bottom: 1rem;">
+                                        <input type="text" placeholder="Votre nom" style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px;">
+                                    </div>
+                                    <div style="margin-bottom: 1rem;">
+                                        <input type="email" placeholder="Votre email" style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px;">
+                                    </div>
+                                    <div style="margin-bottom: 1.5rem;">
+                                        <textarea placeholder="Votre message" rows="4" style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px; resize: vertical;"></textarea>
+                                    </div>
+                                    <button type="submit" style="width: 100%; background: linear-gradient(135deg, #ff6b35, #f4a261); color: white; border: none; padding: 1rem; border-radius: 8px; font-weight: 600;">
+                                        Envoyer
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    content = `
+                        <div style="padding: 2rem; text-align: center; background: #f8fafc; border-radius: 12px;">
+                            <h2 style="color: #1e293b; margin-bottom: 1rem;">Contenu Généré</h2>
+                            <p style="color: #6b7280;">${prompt}</p>
+                        </div>
+                    `;
+                }
+
+                // Ajouter le contenu à l'éditeur
+                const wrapper = editor.DomComponents.getWrapper();
+                wrapper.append(content);
+
+                // Afficher le résultat
+                document.getElementById('aiResult').style.display = 'block';
+                button.innerHTML = original;
+                showNotification('Contenu généré et ajouté à la page !', 'success');
+                
+                // Cacher le résultat après 3 secondes
+                setTimeout(() => {
+                    document.getElementById('aiResult').style.display = 'none';
+                }, 3000);
+                
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

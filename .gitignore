@@ -1,0 +1,28 @@
+# Ignorer les fichiers temporaires et de sauvegarde
+.history/
+*.backup
+*.tmp
+*.temp
+
+# Ignorer les fichiers de cache
+.DS_Store
+Thumbs.db
+*.log
+
+# Ignorer les dossiers de build et de cache
+node_modules/
+dist/
+build/
+.cache/
+
+# Ignorer les fichiers d'environnement
+.env
+.env.local
+.env.production
+
+# Ignorer les fichiers de backup de l'éditeur
+backups/
+*.bak
+
+# Ignorer les fichiers PHP temporaires
+*.php~

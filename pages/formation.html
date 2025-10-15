@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formation Audiovisuelle - StudioRK</title>
+    <meta name="description" content="Formations Adobe Premiere Pro, DaVinci Resolve, Photoshop et Lightroom. Ateliers audiovisuels pour tous niveaux à Lyon.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'primary': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#ff6b35',
+                        secondary: '#1a1a1a',
+                        accent: '#f4a261',
+                        'text-dark': '#2c3e50',
+                        'text-light': '#6c757d',
+                        'bg-light': '#f8f9fa'
+                    },
+                    backgroundImage: {
+                        'gradient-primary': 'linear-gradient(135deg, #ff6b35 0%, #f4a261 100%)',
+                        'gradient-dark': 'linear-gradient(135deg, #1a1a1a 0%, #2c3e50 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+
+<body class="font-primary">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-[9999] bg-white/95 backdrop-blur-lg shadow-lg border-b border-gray-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <img src="https://image.jimcdn.com/app/cms/image/transf/dimension=78x10000:format=jpg/path/sc48c012068097c74/image/i6485b8c5549d42a8/version/1730979714/image.jpg" alt="StudioRK Logo" class="h-14 w-auto">
+                        <div class="absolute -top-1 -right-1 w-4 h-4 bg-primary rounded-full animate-pulse"></div>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-text-dark tracking-tight">
+                            <a href="../index.html">Studio<span class="text-primary">RK</span></a>
+                        </h1>
+                        <p class="text-xs text-text-light -mt-1">Production Audiovisuelle</p>
+                    </div>
+                </div>
+
+                <!-- Navigation principale -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="../index.html" class="relative text-text-dark font-medium transition-all duration-300 hover:text-primary group">
+                        Accueil
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="../index.html#services" class="relative text-text-dark font-medium transition-all duration-300 hover:text-primary group">
+                        Services
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    
+                    <!-- Mega Menu -->
+                    <div class="relative group">
+                        <button class="flex items-center text-text-dark font-medium transition-all duration-300 hover:text-primary">
+                            Réalisations
+                            <i class="fas fa-chevron-down ml-1 text-xs transition-transform duration-300 group-hover:rotate-180"></i>
+                        </button>
+                        
+                        <!-- Mega Menu Content -->
+                        <div class="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 w-screen max-w-4xl bg-white rounded-xl shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                            <div class="p-8">
+                                <div class="grid grid-cols-3 gap-8">
+                                    <!-- Colonne 1 - Pages principales -->
+                                    <div>
+                                        <h3 class="text-lg font-bold text-text-dark mb-4 flex items-center">
+                                            <i class="fas fa-star text-primary mr-2"></i>
+                                            Pages Principales
+                                        </h3>
+                                        <div class="space-y-3">
+                                            <a href="about.html" class="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors duration-200 group">
+                                                <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mr-3 group-hover:bg-primary/20 transition-colors duration-200">
+                                                    <i class="fas fa-users text-primary"></i>
+                                                </div>
+                                                <div>
+                                                    <div class="font-medium text-text-dark">À Propos</div>
+                                                    <div class="text-xs text-text-light">Notre histoire</div>
+                                                </div>
+                                            </a>
+                                            <a href="portfolio.html" class="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors duration-200 group">
+                                                <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mr-3 group-hover:bg-primary/20 transition-colors duration-200">
+                                                    <i class="fas fa-images text-primary"></i>
+                                                </div>
+                                                <div>
+                                                    <div class="font-medium text-text-dark">Portfolio</div>
+                                                    <div class="text-xs text-text-light">Nos créations</div>
+                                                </div>
+                                            </a>
+                                            <a href="locaux.html" class="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors duration-200 group">
+                                                <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mr-3 group-hover:bg-primary/20 transition-colors duration-200">
+                                                    <i class="fas fa-building text-primary"></i>
+                                                </div>
+                                                <div>
+                                                    <div class="font-medium text-text-dark">Nos Locaux</div>
+                                                    <div class="text-xs text-text-light">Visite virtuelle</div>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Colonne 2 - Services spécialisés -->
+                                    <div>
+                                        <h3 class="text-lg font-bold text-text-dark mb-4 flex items-center">
+                                            <i class="fas fa-video text-primary mr-2"></i>
+                                            Services
+                                        </h3>
+                                        <div class="space-y-3">
+                                            <a href="videographie.html" class="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors duration-200 group">
+                                                <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center mr-3 group-hover:bg-accent/20 transition-colors duration-200">
+                                                    <i class="fas fa-video text-accent"></i>
+                                                </div>
+                                                <div>
+                                                    <div class="font-medium text-text-dark">Vidéographie</div>
+                                                    <div class="text-xs text-text-light">Corporate & événements</div>
+                                                </div>
+                                            </a>
+                                            <a href="photographie.html" class="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors duration-200 group">
+                                                <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center mr-3 group-hover:bg-accent/20 transition-colors duration-200">
+                                                    <i class="fas fa-camera text-accent"></i>
+                                                </div>
+                                                <div>
+                                                    <div class="font-medium text-text-dark">Photographie</div>
+                                                    <div class="text-xs text-text-light">Produit & portrait</div>
+                                                </div>
+                                            </a>
+                                            <a href="livestreaming.html" class="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors duration-200 group">
+                                                <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center mr-3 group-hover:bg-accent/20 transition-colors duration-200">
+                                                    <i class="fas fa-broadcast-tower text-accent"></i>
+                                                </div>
+                                                <div>
+                                                    <div class="font-medium text-text-dark">Live Streaming</div>
+                                                    <div class="text-xs text-text-light">Diffusion en direct</div>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Colonne 3 - Services avancés -->
+                                    <div>
+                                        <h3 class="text-lg font-bold text-text-dark mb-4 flex items-center">
+                                            <i class="fas fa-rocket text-primary mr-2"></i>
+                                            Spécialités
+                                        </h3>
+                                        <div class="space-y-3">
+                                            <a href="drone.html" class="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors duration-200 group">
+                                                <div class="w-10 h-10 bg-secondary/10 rounded-lg flex items-center justify-center mr-3 group-hover:bg-secondary/20 transition-colors duration-200">
+                                                    <i class="fas fa-helicopter text-secondary"></i>
+                                                </div>
+                                                <div>
+                                                    <div class="font-medium text-text-dark">Drone</div>
+                                                    <div class="text-xs text-text-light">Prises aériennes</div>
+                                                </div>
+                                            </a>
+                                            <a href="formation.html" class="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors duration-200 group">
+                                                <div class="w-10 h-10 bg-secondary/10 rounded-lg flex items-center justify-center mr-3 group-hover:bg-secondary/20 transition-colors duration-200">
+                                                    <i class="fas fa-graduation-cap text-secondary"></i>
+                                                </div>
+                                                <div>
+                                                    <div class="font-medium text-text-dark">Formation</div>
+                                                    <div class="text-xs text-text-light">Ateliers & cours</div>
+                                                </div>
+                                            </a>
+                                        </div>
+                                        
+                                        <!-- CTA dans le mega menu -->
+                                        <div class="mt-6 p-4 bg-gradient-to-r from-primary/5 to-accent/5 rounded-lg">
+                                            <h4 class="font-semibold text-text-dark mb-2">Projet en tête ?</h4>
+                                            <p class="text-sm text-text-light mb-3">Discutons de votre vision</p>
+                                            <a href="../index.html#contact" class="inline-flex items-center text-sm font-medium text-primary hover:text-accent transition-colors">
+                                                Contactez-nous
+                                                <i class="fas fa-arrow-right ml-1"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="../index.html#contact" class="relative text-text-dark font-medium transition-all duration-300 hover:text-primary group">
+                        Contact
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                </nav>
+
+                <!-- CTA et Mobile -->
+                <div class="flex items-center space-x-4">
+                    <!-- CTA Button -->
+                    <a href="login.html" class="hidden lg:inline-flex items-center px-6 py-2.5 bg-gradient-to-r from-primary to-accent text-white font-medium rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-primary/25 hover:-translate-y-0.5">
+                        <i class="fas fa-user-circle mr-2"></i>
+                        Espace Membres
+                    </a>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button class="lg:hidden relative w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center transition-colors duration-300 hover:bg-gray-200 mobile-menu-toggle">
+                        <div class="hamburger-lines">
+                            <span class="block w-5 h-0.5 bg-text-dark transition-all duration-300"></span>
+                            <span class="block w-5 h-0.5 bg-text-dark mt-1 transition-all duration-300"></span>
+                            <span class="block w-5 h-0.5 bg-text-dark mt-1 transition-all duration-300"></span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="lg:hidden mobile-menu fixed inset-0 bg-white z-50 transform translate-x-full transition-transform duration-300">
+            <div class="flex flex-col h-full">
+                <!-- Mobile Header -->
+                <div class="flex items-center justify-between p-6 border-b border-gray-100">
+                    <div class="flex items-center space-x-3">
+                        <img src="https://image.jimcdn.com/app/cms/image/transf/dimension=78x10000:format=jpg/path/sc48c012068097c74/image/i6485b8c5549d42a8/version/1730979714/image.jpg" alt="StudioRK Logo" class="h-10 w-auto">
+                        <span class="text-xl font-bold text-text-dark">Studio<span class="text-primary">RK</span></span>
+                    </div>
+                    <button class="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center mobile-menu-close">
+                        <i class="fas fa-times text-text-dark"></i>
+                    </button>
+                </div>
+                
+                <!-- Mobile Navigation -->
+                <div class="flex-1 overflow-y-auto py-6">
+                    <div class="space-y-2 px-6">
+                        <a href="../index.html" class="block py-3 text-lg font-medium text-text-dark hover:text-primary transition-colors">Accueil</a>
+                        <a href="../index.html#services" class="block py-3 text-lg font-medium text-text-dark hover:text-primary transition-colors">Services</a>
+                        <a href="about.html" class="block py-3 text-lg font-medium text-text-dark hover:text-primary transition-colors">À Propos</a>
+                        <a href="portfolio.html" class="block py-3 text-lg font-medium text-text-dark hover:text-primary transition-colors">Portfolio</a>
+                        <a href="locaux.html" class="block py-3 text-lg font-medium text-text-dark hover:text-primary transition-colors">Nos Locaux</a>
+                        <a href="videographie.html" class="block py-3 text-lg font-medium text-text-dark hover:text-primary transition-colors">Vidéographie</a>
+                        <a href="photographie.html" class="block py-3 text-lg font-medium text-text-dark hover:text-primary transition-colors">Photographie</a>
+                        <a href="livestreaming.html" class="block py-3 text-lg font-medium text-text-dark hover:text-primary transition-colors">Live Streaming</a>
+                        <a href="drone.html" class="block py-3 text-lg font-medium text-text-dark hover:text-primary transition-colors">Drone</a>
+                        <a href="formation.html" class="block py-3 text-lg font-medium text-text-dark hover:text-primary transition-colors">Formation</a>
+                        <a href="../index.html#contact" class="block py-3 text-lg font-medium text-text-dark hover:text-primary transition-colors">Contact</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile CTA -->
+                <div class="p-6 border-t border-gray-100">
+                    <a href="login.html" class="block w-full py-3 bg-gradient-to-r from-primary to-accent text-white text-center font-medium rounded-lg">
+                        Espace Membres
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-dark text-white py-20 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6" data-aos="fade-up">
+                    Formation <span class="text-primary">Audiovisuelle</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+                    Maîtrisez les outils professionnels de l'audiovisuel avec nos formations personnalisées
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="400">
+                    <a href="#formations" class="bg-gradient-primary text-white px-8 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-300">
+                        Découvrir nos formations
+                    </a>
+                    <a href="../index.html#contact" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-text-dark transition-all duration-300">
+                        Nous contacter
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formations Section -->
+    <section id="formations" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-text-dark mb-6" data-aos="fade-up">
+                    Nos <span class="text-primary">Formations</span>
+                </h2>
+                <p class="text-lg text-text-light max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+                    Formations Adobe et DaVinci Resolve adaptées à tous les niveaux, du débutant au professionnel
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Adobe Premiere Pro -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300" data-aos="fade-up">
+                    <div class="bg-gradient-primary p-6 text-white">
+                        <i class="fas fa-video text-3xl mb-4"></i>
+                        <h3 class="text-xl font-bold">Adobe Premiere Pro</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-text-light mb-4">
+                            Maîtrisez le montage vidéo professionnel avec le logiciel de référence d'Adobe.
+                        </p>
+                        <ul class="text-sm text-text-light space-y-2 mb-6">
+                            <li>• Interface et workflow</li>
+                            <li>• Montage et assemblage</li>
+                            <li>• Effets et transitions</li>
+                            <li>• Titrage et sous-titres</li>
+                            <li>• Export et optimisation</li>
+                        </ul>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-primary font-semibold">À partir de 350€</span>
+                            <a href="../index.html#contact" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-opacity-90 transition-colors duration-300">
+                                Réserver
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DaVinci Resolve -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-gradient-primary p-6 text-white">
+                        <i class="fas fa-palette text-3xl mb-4"></i>
+                        <h3 class="text-xl font-bold">DaVinci Resolve</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-text-light mb-4">
+                            Montage et étalonnage professionnel avec la solution complète de Blackmagic.
+                        </p>
+                        <ul class="text-sm text-text-light space-y-2 mb-6">
+                            <li>• Montage avancé</li>
+                            <li>• Étalonnage couleur</li>
+                            <li>• Effets visuels Fusion</li>
+                            <li>• Audio Fairlight</li>
+                            <li>• Workflow collaboratif</li>
+                        </ul>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-primary font-semibold">À partir de 400€</span>
+                            <a href="../index.html#contact" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-opacity-90 transition-colors duration-300">
+                                Réserver
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Adobe Photoshop -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300" data-aos="fade-up" data-aos-delay="400">
+                    <div class="bg-gradient-primary p-6 text-white">
+                        <i class="fas fa-image text-3xl mb-4"></i>
+                        <h3 class="text-xl font-bold">Adobe Photoshop</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-text-light mb-4">
+                            Retouche photo professionnelle et création graphique avec Photoshop.
+                        </p>
+                        <ul class="text-sm text-text-light space-y-2 mb-6">
+                            <li>• Retouche et correction</li>
+                            <li>• Sélections et masques</li>
+                            <li>• Calques et compositions</li>
+                            <li>• Effets et filtres</li>
+                            <li>• Préparation pour le web</li>
+                        </ul>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-primary font-semibold">À partir de 300€</span>
+                            <a href="../index.html#contact" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-opacity-90 transition-colors duration-300">
+                                Réserver
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Adobe Lightroom -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300" data-aos="fade-up">
+                    <div class="bg-gradient-primary p-6 text-white">
+                        <i class="fas fa-camera text-3xl mb-4"></i>
+                        <h3 class="text-xl font-bold">Adobe Lightroom</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-text-light mb-4">
+                            Développement et organisation de vos photos avec Lightroom Classic et CC.
+                        </p>
+                        <ul class="text-sm text-text-light space-y-2 mb-6">
+                            <li>• Import et catalogage</li>
+                            <li>• Développement RAW</li>
+                            <li>• Corrections locales</li>
+                            <li>• Synchronisation cloud</li>
+                            <li>• Export et partage</li>
+                        </ul>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-primary font-semibold">À partir de 250€</span>
+                            <a href="../index.html#contact" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-opacity-90 transition-colors duration-300">
+                                Réserver
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formation Sur Mesure -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-gradient-primary p-6 text-white">
+                        <i class="fas fa-cogs text-3xl mb-4"></i>
+                        <h3 class="text-xl font-bold">Formation Sur Mesure</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-text-light mb-4">
+                            Formation personnalisée selon vos besoins spécifiques et votre niveau.
+                        </p>
+                        <ul class="text-sm text-text-light space-y-2 mb-6">
+                            <li>• Programme adapté</li>
+                            <li>• Rythme personnalisé</li>
+                            <li>• Cas d'usage concrets</li>
+                            <li>• Suivi individuel</li>
+                            <li>• Support post-formation</li>
+                        </ul>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-primary font-semibold">Sur devis</span>
+                            <a href="../index.html#contact" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-opacity-90 transition-colors duration-300">
+                                Devis gratuit
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Atelier Groupe -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300" data-aos="fade-up" data-aos-delay="400">
+                    <div class="bg-gradient-primary p-6 text-white">
+                        <i class="fas fa-users text-3xl mb-4"></i>
+                        <h3 class="text-xl font-bold">Atelier Groupe</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-text-light mb-4">
+                            Formations en groupe pour équipes et entreprises, tarifs dégressifs.
+                        </p>
+                        <ul class="text-sm text-text-light space-y-2 mb-6">
+                            <li>• Formations d'équipe</li>
+                            <li>• Sessions interactives</li>
+                            <li>• Projets collaboratifs</li>
+                            <li>• Tarifs dégressifs</li>
+                            <li>• Support entreprise</li>
+                        </ul>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-primary font-semibold">À partir de 200€/pers</span>
+                            <a href="../index.html#contact" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-opacity-90 transition-colors duration-300">
+                                Réserver
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modalités Section -->
+    <section class="py-20 bg-bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <h2 class="text-3xl md:text-4xl font-bold text-text-dark mb-6">
+                        Modalités de <span class="text-primary">Formation</span>
+                    </h2>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-primary text-white rounded-full p-2 flex-shrink-0">
+                                <i class="fas fa-clock text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-text-dark mb-2">Durée flexible</h3>
+                                <p class="text-text-light">Sessions de 2h à 5 jours selon vos besoins et disponibilités</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-primary text-white rounded-full p-2 flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-text-dark mb-2">À Lyon ou à distance</h3>
+                                <p class="text-text-light">Dans nos locaux rue des Docks ou en visioconférence</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-primary text-white rounded-full p-2 flex-shrink-0">
+                                <i class="fas fa-certificate text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-text-dark mb-2">Certification</h3>
+                                <p class="text-text-light">Attestation de formation et suivi personnalisé</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-primary text-white rounded-full p-2 flex-shrink-0">
+                                <i class="fas fa-laptop text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-text-dark mb-2">Matériel fourni</h3>
+                                <p class="text-text-light">Ordinateurs équipés et logiciels sous licence</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div data-aos="fade-left">
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <h3 class="text-xl font-bold text-text-dark mb-6">Réserver votre formation</h3>
+                        <form class="space-y-4">
+                            <div>
+                                <input type="text" placeholder="Votre nom" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-primary transition-colors duration-300">
+                            </div>
+                            <div>
+                                <input type="email" placeholder="Votre email" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-primary transition-colors duration-300">
+                            </div>
+                            <div>
+                                <select class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-primary transition-colors duration-300">
+                                    <option value="">Choisissez une formation</option>
+                                    <option value="premiere">Adobe Premiere Pro</option>
+                                    <option value="davinci">DaVinci Resolve</option>
+                                    <option value="photoshop">Adobe Photoshop</option>
+                                    <option value="lightroom">Adobe Lightroom</option>
+                                    <option value="surmesure">Formation sur mesure</option>
+                                    <option value="groupe">Atelier groupe</option>
+                                </select>
+                            </div>
+                            <div>
+                                <textarea placeholder="Votre message" rows="4" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-primary transition-colors duration-300 resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-gradient-primary text-white py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300">
+                                Envoyer la demande
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">StudioRK</h3>
+                    <p class="text-gray-300 mb-4">
+                        Votre partenaire audiovisuel et formation à Lyon
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-primary transition-colors duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-primary transition-colors duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-primary transition-colors duration-300">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="videographie.html" class="text-gray-300 hover:text-primary transition-colors duration-300">Vidéographie</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition-colors duration-300">Photographie</a></li>
+                        <li><a href="livestreaming.html" class="text-gray-300 hover:text-primary transition-colors duration-300">Live Streaming</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition-colors duration-300">Formation</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <p><i class="fas fa-map-marker-alt mr-2"></i>48 rue des docks, 69009 Lyon</p>
+                        <p><i class="fas fa-envelope mr-2"></i>studiork@outlook.fr</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
+                    <p class="text-gray-300 mb-4">Restez informé de nos actualités</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Votre email" class="flex-1 px-4 py-2 rounded-l-lg text-text-dark focus:outline-none">
+                        <button class="bg-primary px-4 py-2 rounded-r-lg hover:bg-opacity-90 transition-colors duration-300">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2024 StudioRK. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="scroll-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="../assets/js/main.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+    </script>
+</body>
+</html>
